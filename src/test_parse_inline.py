@@ -1,6 +1,6 @@
 import unittest
 
-from parser import (
+from parse_inline import (
     split_nodes_delimiter,
     extract_markdown_images,
     extract_markdown_links,
