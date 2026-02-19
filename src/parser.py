@@ -60,3 +60,55 @@ def extract_markdown_links(text: str) -> List[tuple[str, str]]:
         res.append((label, href))
 
     return res
+
+
+def split_nodes_images(nodes: List[TextNode]) -> List[TextNode]:
+    res: List[TextNode] = []
+
+    for node in nodes:
+        if node.text_type != TextType.TEXT:
+            res.append(node)
+            continue
+
+        image_matches = extract_markdown_images(node.text)
+        if not image_matches:
+            res.append(node)
+            continue
+
+        text = node.text
+        for alt, href in image_matches:
+            split = text.split(f"![{alt}]({href})", maxsplit=1)
+            res.append(TextNode(split[0], TextType.TEXT))
+            res.append(TextNode(alt, TextType.IMAGE, href))
+            text = split[1]
+
+        if text:
+            res.append(TextNode(text, TextType.TEXT))
+
+    return res
+
+
+def split_nodes_links(nodes: List[TextNode]) -> List[TextNode]:
+    res: List[TextNode] = []
+
+    for node in nodes:
+        if node.text_type != TextType.TEXT:
+            res.append(node)
+            continue
+
+        link_matches = extract_markdown_links(node.text)
+        if not link_matches:
+            res.append(node)
+            continue
+
+        text = node.text
+        for label, href in link_matches:
+            split = text.split(f"[{label}]({href})", maxsplit=1)
+            res.append(TextNode(split[0], TextType.TEXT))
+            res.append(TextNode(label, TextType.LINK, href))
+            text = split[1]
+
+        if text:
+            res.append(TextNode(text, TextType.TEXT))
+
+    return res
