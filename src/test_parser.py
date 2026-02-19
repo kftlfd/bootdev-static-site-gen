@@ -1,6 +1,10 @@
 import unittest
 
-from parser import split_nodes_delimiter
+from parser import (
+    split_nodes_delimiter,
+    extract_markdown_images,
+    extract_markdown_links,
+)
 from textnode import TextNode, TextType
 
 
@@ -14,3 +18,19 @@ class TestSplitNodesDelimeter(unittest.TestCase):
             TextNode(" word", TextType.TEXT),
         ]
         self.assertListEqual(new_nodes, exp)
+
+
+class TestExtractMarkdownImages(unittest.TestCase):
+    def test_extracts_image(self):
+        matches = extract_markdown_images(
+            "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png) and some [link](http://localhost)"
+        )
+        self.assertListEqual([("image", "https://i.imgur.com/zjjcJKZ.png")], matches)
+
+
+class TestExtractMarkdownLinks(unittest.TestCase):
+    def test_extracts_link(self):
+        matches = extract_markdown_links(
+            "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png) and some [link](http://localhost)"
+        )
+        self.assertListEqual([("link", "http://localhost")], matches)
