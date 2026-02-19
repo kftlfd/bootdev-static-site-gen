@@ -33,6 +33,8 @@ def split_nodes_delimiter(
 def extract_markdown_images(text: str) -> List[tuple[str, str]]:
     res: List[tuple[str, str]] = []
 
+    # suggested images regex:
+    # r"!\[([^\[\]]*)\]\(([^\(\)]*)\)"
     matches = re.findall(r"\!\[(.*?)\]\((.*?)\)", text)
     for match in matches:
         if len(match) != 2:
@@ -47,6 +49,8 @@ def extract_markdown_images(text: str) -> List[tuple[str, str]]:
 def extract_markdown_links(text: str) -> List[tuple[str, str]]:
     res: List[tuple[str, str]] = []
 
+    # suggested links regex:
+    # r"(?<!!)\[([^\[\]]*)\]\(([^\(\)]*)\)"
     matches = re.findall(r"(?<!\!)\[(.*?)\]\((.*?)\)", text)
     for match in matches:
         if len(match) != 2:
