@@ -49,7 +49,8 @@ class LeafNode(HTMLNode):
         return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 
     def __repr__(self) -> str:
-        return f"LeafNode({self.tag}, {self.value}, {self.props})"
+        tag = f'"{self.tag}"' if self.tag is not None else None
+        return f'LeafNode({tag}, "{self.value}", {self.props})'
 
 
 class ParentNode(HTMLNode):
@@ -76,4 +77,4 @@ class ParentNode(HTMLNode):
         return html
 
     def __repr__(self) -> str:
-        return f"ParentNode({self.tag}, {self.children})"
+        return f'ParentNode("{self.tag}", "{self.children}")'

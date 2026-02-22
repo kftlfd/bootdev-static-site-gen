@@ -1,6 +1,6 @@
 import unittest
 
-from parse_markdown import markdown_to_html_node
+from parse_markdown import extract_title, markdown_to_html_node
 
 
 class TestParseMarkdown(unittest.TestCase):
@@ -35,6 +35,21 @@ class TestParseMarkdown(unittest.TestCase):
             html,
             "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
         )
+
+
+class TestExtractMarkdownTitle(unittest.TestCase):
+    def test_extract_title(self):
+        md = """
+        hello
+        
+        # this is title
+
+        This is another paragraph with _italic_ text and `code` here
+
+        """
+
+        title = extract_title(md)
+        self.assertEqual(title, "this is title")
 
 
 if __name__ == "__main__":

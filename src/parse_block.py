@@ -27,11 +27,15 @@ class ParseBlockResult:
         self.node = node
 
 
-def block_to_paragraph_node(block: str) -> ParseBlockResult:
-    text = " ".join(block.split("\n"))
-    text = " ".join(block.split())
+def text_to_children_nodes(text: str) -> List[HTMLNode]:
+    text = " ".join(text.split("\n"))
+    text = " ".join(text.split())
     children = text_to_textnodes(text)
-    children_nodes: List[HTMLNode] = [text_node_to_html_node(n) for n in children]
+    return [text_node_to_html_node(n) for n in children]
+
+
+def block_to_paragraph_node(block: str) -> ParseBlockResult:
+    children_nodes = text_to_children_nodes(block)
     node = ParentNode("p", children_nodes)
     return ParseBlockResult(BlockType.PARAGRAPH, node)
 
@@ -56,6 +60,18 @@ def lines_to_leaf_nodes(
     lines: List[str], leaf_tag: str | None = None
 ) -> List[HTMLNode]:
     return [LeafNode(leaf_tag, line) for line in lines]
+
+
+def lines_to_parent_nodes(lines: List[str], parent_tag: str) -> List[HTMLNode]:
+    nodes = []
+    for line in lines:
+        text_nodes = text_to_textnodes(line)
+        html_nodes: List[HTMLNode] = [
+            text_node_to_html_node(node) for node in text_nodes
+        ]
+        node = ParentNode(parent_tag, html_nodes)
+        nodes.append(node)
+    return nodes
 
 
 def parse_code_node(block: str) -> Optional[ParseBlockResult]:
@@ -97,7 +113,7 @@ def parse_u_list_block(block: str) -> Optional[ParseBlockResult]:
     if not all(line.startswith("- ") for line in lines):
         return None
     lines = list(map(clean_u_list_line, lines))
-    children = lines_to_leaf_nodes(lines, "li")
+    children = lines_to_parent_nodes(lines, "li")
     node = ParentNode("ul", children)
     return ParseBlockResult(BlockType.U_LIST, node)
 
@@ -112,7 +128,7 @@ def parse_o_list_block(block: str) -> Optional[ParseBlockResult]:
     if not all(re.match(r"^\d\.\s", line) for line in lines):
         return None
     lines = list(map(clean_o_list_line, lines))
-    children = lines_to_leaf_nodes(lines, "li")
+    children = lines_to_parent_nodes(lines, "li")
     node = ParentNode("ol", children)
     return ParseBlockResult(BlockType.O_LIST, node)
 

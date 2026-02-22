@@ -23,9 +23,11 @@ def split_nodes_delimiter(
 
         center_text = "".join(segments[1:-1])
 
-        res.append(TextNode(segments[0], node.text_type))
+        if segments[0]:
+            res.append(TextNode(segments[0], node.text_type))
         res.append(TextNode(center_text, text_type))
-        res.append(TextNode(segments[-1], node.text_type))
+        if segments[-1]:
+            res.append(TextNode(segments[-1], node.text_type))
 
     return res
 
@@ -78,7 +80,8 @@ def split_nodes_images(nodes: List[TextNode]) -> List[TextNode]:
         text = node.text
         for alt, href in image_matches:
             split = text.split(f"![{alt}]({href})", maxsplit=1)
-            res.append(TextNode(split[0], TextType.TEXT))
+            if split[0]:
+                res.append(TextNode(split[0], TextType.TEXT))
             res.append(TextNode(alt, TextType.IMAGE, href))
             text = split[1]
 
@@ -104,7 +107,8 @@ def split_nodes_links(nodes: List[TextNode]) -> List[TextNode]:
         text = node.text
         for label, href in link_matches:
             split = text.split(f"[{label}]({href})", maxsplit=1)
-            res.append(TextNode(split[0], TextType.TEXT))
+            if split[0]:
+                res.append(TextNode(split[0], TextType.TEXT))
             res.append(TextNode(label, TextType.LINK, href))
             text = split[1]
 
