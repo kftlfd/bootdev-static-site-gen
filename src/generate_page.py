@@ -11,10 +11,11 @@ def write_file_content(file_path: str, content: str):
         f.write(content)
 
 
-def generate_page(from_path: str, template_path: str, dest_path: str):
-    print(
-        f"Generating page from {from_path} to {dest_path} using template {template_path}"
-    )
+def generate_page(from_path: str, template_path: str, dest_path: str, verbose=False):
+    if verbose:
+        print(
+            f"Generating page from {from_path} to {dest_path} using template {template_path}"
+        )
 
     md = get_file_content(from_path)
     templ = get_file_content(template_path)
