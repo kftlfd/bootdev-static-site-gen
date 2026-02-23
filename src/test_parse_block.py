@@ -53,9 +53,9 @@ class TestBlockToHTMLNode(unittest.TestCase):
         self.assertEqual(res.block_type, BlockType.CODE)
 
         text = """```
-        this is code block
-        multi-line
-        ```"""
+this is code block
+multi-line
+```"""
         res = block_to_htmlnode(text)
         self.assertEqual(res.block_type, BlockType.CODE)
 

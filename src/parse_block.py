@@ -79,8 +79,7 @@ def parse_code_node(block: str) -> Optional[ParseBlockResult]:
     groups = match.groups() if match else []
     if len(groups) < 1:
         return None
-    lines = split_block_lines(groups[0])
-    lines = [line + "\n" for line in lines]
+    lines = groups[0].splitlines(keepends=True)
     children = lines_to_leaf_nodes(lines)
     node = ParentNode("code", children)
     node = ParentNode("pre", [node])
