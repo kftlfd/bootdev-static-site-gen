@@ -16,18 +16,17 @@ def split_nodes_delimiter(
 
         segments = node.text.split(delimiter)
 
-        if len(segments) < 3:
+        if len(segments) < 3 or len(segments) % 2 == 0:
             raise Exception(
                 f"Invalid markdown: missing closing delimeter for '{delimiter}'"
             )
 
-        center_text = "".join(segments[1:-1])
-
-        if segments[0]:
-            res.append(TextNode(segments[0], node.text_type))
-        res.append(TextNode(center_text, text_type))
-        if segments[-1]:
-            res.append(TextNode(segments[-1], node.text_type))
+        for i, text in enumerate(segments):
+            is_node = i % 2 != 0
+            if is_node:
+                res.append(TextNode(text, text_type))
+            else:
+                res.append(TextNode(text, node.text_type))
 
     return res
 
