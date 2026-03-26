@@ -1,4 +1,12 @@
+import sys
 import unittest
+from pathlib import Path
+
+if (
+    src_path := str(Path(__file__).resolve().parent.parent.joinpath("src"))
+) not in sys.path:
+    sys.path.append(src_path)
+
 
 from parse_markdown import extract_title, markdown_to_html_node
 
